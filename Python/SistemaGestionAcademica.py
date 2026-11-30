@@ -6,8 +6,6 @@
 # Registrar alumnos 
 # Panel de opciones
 # Estudiante pueda ver su propia Nota
-# Profesor solo tiene acceso  a las notas de los estudiantes que le corresponden
-# de lo contrario no tendra acceso 
 
 
 # FUNCIONES X
@@ -179,20 +177,20 @@ def generar_cola_certificados():
                     except ValueError:
                         continue
 
-        print(f"\nTotal de graduandos en cola: {len(cola_certificados)}")
+        print(f"\nTotal de Graduados en cola: {len(cola_certificados)}")
         
         if len(cola_certificados) == 0:
             print("No hay alumnos aprobados en este momento.")
             return
 
-        # Procesar la cola en orden FIFO usando pop(0)
-        contador = 1
+     
+        contador = d
         print("\n=========================================")
         print("LISTA DE CERTIFICADOS PENDIENTES (FIFO)")
         print("=========================================")
         while len(cola_certificados) > 0:
-            graduando = cola_certificados.pop(0)
-            print(f"{contador}. [{graduando['cedula']}] {graduando['nombre']} | Curso: {graduando['curso']} | Promedio Final: {round(graduando['promedio'], 1)} (APROBADO 🎓)")
+            TotalGraduados = cola_certificados.pop(0)
+            print(f"{contador}. [{TotalGraduados['cedula']}] {TotalGraduados['nombre']} | Curso: {TotalGraduados['curso']} | Promedio Final: {round(TotalGraduados['promedio'], d)} (APROBADO 🎓)")
             contador += 1
         print("=========================================")
 
@@ -242,7 +240,7 @@ def gestionar_ingreso():
     while True:
         opcion = input("""
 ==================================================
-: SISTEMA DIPLOMADOSONLINE
+: SISTEMA Diplomados Online
 ==================================================
 1. Ingresar como Profesor (Gestionar notas de mis alumnos)
 2. Ingresar como Alumno (Ver mi nota y estatus)
@@ -252,7 +250,7 @@ def gestionar_ingreso():
 6. Mostrar Reporte General
 7. Salir
 ==================================================
-Seleccione una opción (1-7): """).strip()
+Seleccione una opción (1-7):  """).strip()
 
         if opcion == "1":
             cedula = input("Ingrese su cédula de profesor: ").strip()
@@ -316,6 +314,6 @@ Seleccione una opción (1-7): """).strip()
             print("❌ Opción inválida. Seleccione un número del 1 al 7.")
 
 
-# Ejecución del programa
+# Iniciar el programa o mejor dicho la function
 if __name__ == "__main__":
     gestionar_ingreso()
